@@ -30,5 +30,8 @@ jobs:
             compose-file: ./docker-compose.yaml
             up-flags: -d
 
-      - name: Run tests
-        run: npx playwright test
+      - name: Run empty users test first
+        run: npx playwright test tests/users-empty.spec.ts
+
+      - name: Run all other tests
+        run: npx playwright test tests/user-controller.test.ts
